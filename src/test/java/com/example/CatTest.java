@@ -4,6 +4,7 @@ package com.example;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mockito;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -25,7 +26,9 @@ public class CatTest {
     @Test
     void getFoodTest() throws Exception {
         Cat cat = new Cat(predator);
+        List<String> expected = List.of("Животные", "Птицы", "Рыба");
+        Mockito.when(predator.eatMeat()).thenReturn(expected);
         List<String> actual = cat.getFood();
-        Assertions.assertEquals(List.of("Животные", "Птицы", "Рыба"), actual);
+        Assertions.assertEquals(expected, actual);
     }
 }

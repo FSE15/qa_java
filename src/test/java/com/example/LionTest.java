@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.Mockito;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -20,7 +21,8 @@ public class LionTest {
     @ValueSource(strings = {"Самец", "Самка", "Другое"})
     void constructorTest(String sex) {
         if ("Другое".equals(sex)) {
-            Assertions.assertThrows(Exception.class, () -> new Lion(sex, predator));
+            Exception exception = Assertions.assertThrows(Exception.class, () -> new Lion(sex, predator));
+            Assertions.assertEquals("Используйте допустимые значения пола животного - самец или самка", exception.getMessage());
         } else {
             Assertions.assertDoesNotThrow(() -> new Lion(sex, predator));
         }
@@ -29,8 +31,10 @@ public class LionTest {
     @Test
     void getKittensTest() throws Exception {
         Lion lion = new Lion("Самец", predator);
+        int expected = 1;
+        Mockito.when(predator.getKittens()).thenReturn(expected);
         int actual = lion.getKittens();
-        Assertions.assertEquals(1, actual);
+        Assertions.assertEquals(expected, actual);
     }
 
     @ParameterizedTest
@@ -44,7 +48,9 @@ public class LionTest {
     @Test
     void getFood() throws Exception {
         Lion lion = new Lion("Самец", predator);
+        List<String> expected = List.of("Животные", "Птицы", "Рыба");
+        Mockito.when(predator.getFood("Хищник")).thenReturn(expected);
         List<String> actual = lion.getFood();
-        Assertions.assertEquals(List.of("Животные", "Птицы", "Рыба"), actual);
+        Assertions.assertEquals(expected, actual);
     }
 }
